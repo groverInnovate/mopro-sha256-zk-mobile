@@ -1,6 +1,8 @@
 [package]
-name = "circuits"
+name = "sha256"
 type = "bin"
-authors = [""]
 
 [dependencies]
+sha256 = { tag = "v0.1.0", git = "https://github.com/noir-lang/sha256" }
+
+

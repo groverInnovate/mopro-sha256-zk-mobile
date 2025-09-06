@@ -32,13 +32,25 @@ abstract class MoproFlutterPlatform extends PlatformInterface {
     throw UnimplementedError('generateNoirKeccakProofWithVk() has not been implemented.');
   }
 
-  Future<bool> verifyNoirKeccakProofWithVk(String circuitPath, Uint8List vk, Uint8List proof,
+  Future<bool> verifyNoirKeccakProofWithVk(
+      String circuitPath, Uint8List vk, Uint8List proof,
       {bool disableZk = false, bool lowMemoryMode = false}) {
     throw UnimplementedError('verifyNoirKeccakProofWithVk() has not been implemented.');
   }
 
-  Future<Uint8List> getNoirVerificationKeccakKey(String circuitPath, String? srsPath,
+  Future<Uint8List> getNoirVerificationKeccakKey(
+      String circuitPath, String? srsPath,
       {bool disableZk = false, bool lowMemoryMode = false}) {
     throw UnimplementedError('getNoirVerificationKeccakKey() has not been implemented.');
+  }
+
+  // --- SHA-256 ZKP Methods ---
+
+  Future<Uint8List> proveSha256(Uint8List msg, Uint8List expected) {
+    throw UnimplementedError('proveSha256() has not been implemented.');
+  }
+
+  Future<bool> verifySha256(Uint8List msg, Uint8List proof) {
+    throw UnimplementedError('verifySha256() has not been implemented.');
   }
 }

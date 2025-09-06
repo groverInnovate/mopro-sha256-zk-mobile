@@ -4,3 +4,23 @@ build/
 # ignore bindings
 MoproAndroidBindings/
 MoproiOSBindings/
+
+# Large binary files (iOS/Android native libraries)
+*.a
+*.so
+*.dylib
+*.dll
+*.lib
+
+# iOS specific large files
+flutter/mopro_flutter_plugin/ios/lib*.a
+flutter/mopro_flutter_plugin/android/src/main/jniLibs/**/*.so
+
+# Flutter build artifacts
+flutter/build/
+flutter/.dart_tool/
+flutter/.packages
+flutter/pubspec.lock
+
+# Rust build artifacts
+Cargo.lock

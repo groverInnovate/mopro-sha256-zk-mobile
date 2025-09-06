@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:mopro_flutter/mopro_types.dart';
@@ -52,5 +53,15 @@ class MoproFlutter {
     }
     return await MoproFlutterPlatform.instance.getNoirVerificationKeccakKey(circuitPath, srsPath,
         disableZk: disableZk, lowMemoryMode: lowMemoryMode);
+  }
+
+  // --- New SHA-256 ZKP Methods ---
+
+  Future<Uint8List> proveSha256(Uint8List msg, Uint8List expected) async {
+    return await MoproFlutterPlatform.instance.proveSha256(msg, expected);
+  }
+
+  Future<bool> verifySha256(Uint8List msg, Uint8List proof) async {
+    return await MoproFlutterPlatform.instance.verifySha256(msg, proof);
   }
 }

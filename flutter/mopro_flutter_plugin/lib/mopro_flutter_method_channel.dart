@@ -10,6 +10,18 @@ class MethodChannelMoproFlutter extends MoproFlutterPlatform {
   @visibleForTesting
   final methodChannel = const MethodChannel('mopro_flutter');
 
+  static const MethodChannel _channel = MethodChannel('mopro_flutter');
+
+  @override
+  Future<Uint8List> proveSha256(Uint8List msg, Uint8List expected) async {
+    return await _channel.invokeMethod('prove_sha256', {'msg': msg, 'expected': expected});
+  }
+
+  @override
+  Future<bool> verifySha256(Uint8List msg, Uint8List proof) async {
+    return await _channel.invokeMethod('verify_sha256', {'msg': msg, 'proof': proof});
+  }
+
   @override
   Future<Uint8List> generateNoirKeccakProofWithVk(
       String circuitPath, String? srsPath, Uint8List vk, List<String> inputs, 
@@ -51,3 +63,6 @@ class MethodChannelMoproFlutter extends MoproFlutterPlatform {
     return result ?? Uint8List(0);
   }
 }
+
+
+

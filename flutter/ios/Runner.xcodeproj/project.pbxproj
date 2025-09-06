@@ -161,7 +161,6 @@
 				3AFB0BD891B31C7FFBB2B409 /* Pods-RunnerTests.release.xcconfig */,
 				6864F87D76545C8C805562D1 /* Pods-RunnerTests.profile.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -455,7 +454,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
@@ -476,6 +475,50 @@
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/mopro_flutter\"",
+					"\"${TOOLCHAIN_DIR}/usr/lib/swift/${PLATFORM_NAME}\"",
+					/usr/lib/swift,
+					"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)/",
+					"$(SDKROOT)/usr/lib/swift",
+					"$(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					"\"CoinbaseWalletSDK\"",
+					"-framework",
+					"\"UIKit\"",
+					"-framework",
+					"\"appcheck\"",
+					"-framework",
+					"\"coinbase_wallet_sdk\"",
+					"-framework",
+					"\"connectivity_plus\"",
+					"-framework",
+					"\"flutter_secure_storage\"",
+					"-framework",
+					"\"integration_test\"",
+					"-framework",
+					"\"mopro_flutter\"",
+					"-framework",
+					"\"package_info_plus\"",
+					"-framework",
+					"\"path_provider_foundation\"",
+					"-framework",
+					"\"shared_preferences_foundation\"",
+					"-framework",
+					"\"sqflite_darwin\"",
+					"-framework",
+					"\"url_launcher_ios\"",
+					"-framework",
+					"\"-force_load $(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings/libdeflate.a\"",
+					"\"-force_load $(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings/libbarretenberg.a\"",
+					"\"-force_load $(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings/libmopro_wallet_connect_noir.a\"",
+					"-lc++",
+					"-lz",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.moproFlutterExample;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -584,7 +627,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -635,7 +678,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
@@ -659,6 +702,50 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/mopro_flutter\"",
+					"\"${TOOLCHAIN_DIR}/usr/lib/swift/${PLATFORM_NAME}\"",
+					/usr/lib/swift,
+					"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)/",
+					"$(SDKROOT)/usr/lib/swift",
+					"$(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					"\"CoinbaseWalletSDK\"",
+					"-framework",
+					"\"UIKit\"",
+					"-framework",
+					"\"appcheck\"",
+					"-framework",
+					"\"coinbase_wallet_sdk\"",
+					"-framework",
+					"\"connectivity_plus\"",
+					"-framework",
+					"\"flutter_secure_storage\"",
+					"-framework",
+					"\"integration_test\"",
+					"-framework",
+					"\"mopro_flutter\"",
+					"-framework",
+					"\"package_info_plus\"",
+					"-framework",
+					"\"path_provider_foundation\"",
+					"-framework",
+					"\"shared_preferences_foundation\"",
+					"-framework",
+					"\"sqflite_darwin\"",
+					"-framework",
+					"\"url_launcher_ios\"",
+					"-framework",
+					"\"-force_load $(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings/libdeflate.a\"",
+					"\"-force_load $(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings/libbarretenberg.a\"",
+					"\"-force_load $(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings/libmopro_wallet_connect_noir.a\"",
+					"-lc++",
+					"-lz",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.moproFlutterExample;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -680,6 +767,50 @@
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/mopro_flutter\"",
+					"\"${TOOLCHAIN_DIR}/usr/lib/swift/${PLATFORM_NAME}\"",
+					/usr/lib/swift,
+					"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)/",
+					"$(SDKROOT)/usr/lib/swift",
+					"$(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					"\"CoinbaseWalletSDK\"",
+					"-framework",
+					"\"UIKit\"",
+					"-framework",
+					"\"appcheck\"",
+					"-framework",
+					"\"coinbase_wallet_sdk\"",
+					"-framework",
+					"\"connectivity_plus\"",
+					"-framework",
+					"\"flutter_secure_storage\"",
+					"-framework",
+					"\"integration_test\"",
+					"-framework",
+					"\"mopro_flutter\"",
+					"-framework",
+					"\"package_info_plus\"",
+					"-framework",
+					"\"path_provider_foundation\"",
+					"-framework",
+					"\"shared_preferences_foundation\"",
+					"-framework",
+					"\"sqflite_darwin\"",
+					"-framework",
+					"\"url_launcher_ios\"",
+					"-framework",
+					"\"-force_load $(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings/libdeflate.a\"",
+					"\"-force_load $(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings/libbarretenberg.a\"",
+					"\"-force_load $(SRCROOT)/../mopro_flutter_plugin/ios/MoproiOSBindings/libmopro_wallet_connect_noir.a\"",
+					"-lc++",
+					"-lz",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.moproFlutterExample;
 				PRODUCT_NAME = "$(TARGET_NAME)";

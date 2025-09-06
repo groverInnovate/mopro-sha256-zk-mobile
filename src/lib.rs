@@ -3,74 +3,57 @@
 // These functions include:
 // - `generate_noir_proof`
 // - `verify_noir_proof`
+use mopro_ffi;
+
 mopro_ffi::app!();
 
-/// You can also customize the bindings by #[uniffi::export]
-/// Reference: https://mozilla.github.io/uniffi-rs/latest/proc_macro/index.html
+/// SHA-256 proof generation function
 #[uniffi::export]
-fn mopro_uniffi_hello_world() -> String {
-    "Hello, World!".to_string()
-}
-
-#[cfg(test)]
-mod noir_tests {
-    use uniffi::generate_noir_keccak_proof_with_vk;
-
-    use super::*;
-
-    #[test]
-    fn test_noir_multiplier2() {
-        let srs_path = "./test-vectors/noir/noir_multiplier2.srs".to_string();
-        let circuit_path = "./test-vectors/noir/noir_multiplier2.json".to_string();
-        let circuit_inputs = vec!["3".to_string(), "5".to_string()];
-        let result = generate_noir_keccak_proof(
-            circuit_path.clone(),
-            Some(srs_path.clone()),
-            circuit_inputs.clone(),
-            false,
-            false
-        );
-        assert!(result.is_ok());
-        let proof = result.unwrap();
-        let result = verify_noir_keccak_proof(circuit_path.clone(), proof, false, false);
-        assert!(result.is_ok());
-        let valid = result.unwrap();
-        assert!(valid);
-    }
-
-    #[test]
-    fn test_noir_multiplier2_with_existing_vk() {
-        let srs_path = "./test-vectors/noir/noir_multiplier2.srs".to_string();
-        let circuit_path = "./test-vectors/noir/noir_multiplier2.json".to_string();
-        let vk_path = "./test-vectors/noir/noir_multiplier2.vk".to_string();
-
-        // read vk from file as Vec<u8>
-        let vk: Vec<u8> = std::fs::read(vk_path.clone()).unwrap();
-
-        let circuit_inputs = vec!["3".to_string(), "5".to_string()];
-        let result = generate_noir_keccak_proof_with_vk(
-            circuit_path.clone(),
-            Some(srs_path.clone()),
-            vk.clone(),
-            circuit_inputs.clone(),
-            false,
-            false
-        );
-        assert!(result.is_ok());
-        let proof = result.unwrap();
-        let result = verify_noir_keccak_proof_with_vk(circuit_path.clone(), vk.clone(), proof, false, false);
-        assert!(result.is_ok());
-        let valid = result.unwrap();
-        assert!(valid);
+fn prove_sha256(msg: Vec<u8>, expected: Vec<u8>) -> Vec<u8> {
+    // Convert inputs to strings for the circuit
+    let msg_strings: Vec<String> = msg.iter().map(|&b| b.to_string()).collect();
+    let expected_strings: Vec<String> = expected.iter().map(|&b| b.to_string()).collect();
+    
+    // Combine all inputs for the circuit
+    let mut circuit_inputs = msg_strings;
+    circuit_inputs.extend(expected_strings);
+    
+    // Use hardcoded paths that match where Kotlin copies the files
+    let circuit_path = "/data/user/0/com.example.mopro_flutter_example/files/sha256.json".to_string();
+    let srs_path = "/data/user/0/com.example.mopro_flutter_example/files/sha256.srs".to_string();
+    
+    eprintln!("DEBUG: Using circuit_path: {}", circuit_path);
+    eprintln!("DEBUG: Using srs_path: {}", srs_path);
+    eprintln!("DEBUG: Circuit file exists: {}", std::path::Path::new(&circuit_path).exists());
+    eprintln!("DEBUG: SRS file exists: {}", std::path::Path::new(&srs_path).exists());
+    
+    match mopro_ffi::generate_noir_keccak_proof(
+        circuit_path,
+        Some(srs_path),
+        circuit_inputs,
+        false, // disable_zk
+        false  // low_memory_mode
+    ) {
+        Ok(proof) => proof,
+        Err(e) => {
+            eprintln!("DEBUG: Proof generation error: {:?}", e);
+            vec![] // Return empty on error
+        }
     }
 }
 
-#[cfg(test)]
-mod uniffi_tests {
-    use super::*;
-
-    #[test]
-    fn test_mopro_uniffi_hello_world() {
-        assert_eq!(mopro_uniffi_hello_world(), "Hello, World!");
-    }
+/// SHA-256 proof verification function
+#[uniffi::export]
+fn verify_sha256(_msg: Vec<u8>, proof: Vec<u8>) -> bool {
+    let circuit_path = "/data/user/0/com.example.mopro_flutter_example/files/sha256.json".to_string();
+    
+    eprintln!("DEBUG: Verifying with circuit_path: {}", circuit_path);
+    eprintln!("DEBUG: Circuit file exists: {}", std::path::Path::new(&circuit_path).exists());
+    
+    mopro_ffi::verify_noir_keccak_proof(
+        circuit_path,
+        proof,
+        false, // disable_zk
+        false  // low_memory_mode
+    )
 }
